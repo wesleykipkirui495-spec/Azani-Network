@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Azani Network - Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Azani Network</h1>
+    <p>Admin Control Panel</p>
+  </header>
+
+  <nav id="admin-nav" hidden>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#household">Household</a>
+    <a href="#institutional">Institutional</a>
+    <a href="#disconnected">Disconnected</a>
+    <a href="#requests">Payments</a>
+    <a href="#applicants">Applicants</a>
+  </nav>
+
+  <main>
+    <button id="admin-logout" hidden>Log out</button>
+
+    <!-- Admin Login Screen -->
+    <section id="adminlogin">
+      <h2>Admin log in</h2>
+      <label for="adminpass">Password</label>
+      <input type="password" id="adminpass">
+      <button id="adminenter">Log in</button>
+      <p id="adminerror" role="alert"></p>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-panel" hidden>
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <p id="counts"></p>
+        <label for="search">Search subscribers</label>
+        <input type="search" id="search" placeholder="Name or phone">
+        <label for="filter">Show status</label>
+        <select id="filter">
+          <option value="">All</option>
+          <option>Active</option>
+          <option>Pending</option>
+          <option>Inactive</option>
+        </select>
+      </section>
+
+      <section id="household">
+        <h2>Household subscribers</h2>
+        <table>
+          <tr><th>Name</th><th>Phone</th><th>Package</th><th>Status</th></tr>
+          <tr><td>Ishmael Murenik</td><td>0720724035</td><td>10 Mbps</td><td><span class="active">Active</span></td></tr>
+          <tr><td>Weso Bii</td><td>0711609555</td><td>20 Mbps</td><td><span class="active">Active</span></td></tr>
+          <tr><td>Sample Home A</td><td>0700 000 005</td><td>15 Mbps</td><td><span class="active">Active</span></td></tr>
+          <tr><td>Sample Home B</td><td>0700 000 006</td><td>30 Mbps</td><td><span class="pending">Pending</span></td></tr>
+          <tr><td>Sample Home C</td><td>0700 000 007</td><td>10 Mbps</td><td><span class="inactive">Inactive</span></td></tr>
+        </table>
+      </section>
+
+      <section id="institutional">
+        <h2>Institutional subscribers</h2>
+        <table>
+          <tr><th>Name</th><th>Phone</th><th>Package</th><th>Status</th></tr>
+          <tr><td>Sample School</td><td>0700 000 004</td><td>50 Mbps</td><td><span class="active">Active</span></td></tr>
+          <tr><td>Sample Clinic</td><td>0700 000 008</td><td>100 Mbps</td><td><span class="pending">Pending</span></td></tr>
+          <tr><td>Sample Church</td><td>0700 000 009</td><td>30 Mbps</td><td><span class="inactive">Inactive</span></td></tr>
+          <tr><td>Sample College</td><td>0700 000 010</td><td>100 Mbps</td><td><span class="active">Active</span></td></tr>
+        </table>
+      </section>
+
+      <section id="disconnected">
+        <h2>Disconnected</h2>
+        <table>
+          <tr><th>Name</th><th>Phone</th><th>Reason</th></tr>
+          <tr><td>Sample Customer C</td><td>0700 000 003</td><td>Payment due</td></tr>
+        </table>
+      </section>
+
+      <section id="requests">
+        <h2>Subscription payment requests</h2>
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Package</th><th>Method</th><th>Payment</th></tr></thead>
+          <tbody id="payments"></tbody>
+        </table>
+      </section>
+
+      <section id="applicants">
+        <h2>Applicants</h2>
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Location</th><th>Package</th><th>Price</th><th>Payment</th><th>Approval</th></tr></thead>
+          <tbody id="list"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 Azani Network &middot; Admin Portal</footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

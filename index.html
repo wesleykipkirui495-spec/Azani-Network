@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Azani Network</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Azani Network</h1>
+    <p>Internet for homes and institutions</p>
+  </header>
+
+  <nav id="customer-nav" hidden>
+    <a href="#account">My account</a>
+    <a href="#packages">Packages</a>
+    <a href="#billing">Subscribe &amp; pay</a>
+  </nav>
+
+  <main>
+    <button id="logout" hidden>Log out</button>
+
+    <section id="login">
+      <h2>Welcome</h2>
+      <label for="secret">Phone number</label>
+      <input type="tel" id="secret">
+      <label for="loginpass">Password</label>
+      <input type="password" id="loginpass">
+      <button id="enter">Log in</button>
+      <button id="signup">Sign up</button>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section id="application" hidden>
+      <h2>Sign up</h2>
+      <form id="apply">
+        <label for="name">Full name</label>
+        <input type="text" id="name" required>
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" required>
+        <label for="location">Location</label>
+        <input type="text" id="location" required>
+        <label for="newpass">Password (at least 6 characters, with letters and numbers)</label>
+        <input type="password" id="newpass" required>
+        <label for="confirmpass">Confirm password</label>
+        <input type="password" id="confirmpass" required>
+        <p id="signerror" role="alert"></p>
+        <button type="submit">Create account</button>
+        <button type="button" id="back">Back to log in</button>
+      </form>
+    </section>
+
+    <div id="customer-portal" hidden>
+      <section id="account">
+        <h2>My account</h2>
+        <p id="details"></p>
+      </section>
+
+      <section id="packages">
+        <h2>Packages</h2>
+        <table>
+          <tr><th>Speed</th><th>Price</th></tr>
+          <tr><td>10 Mbps</td><td>KSh 1,000</td></tr>
+          <tr><td>15 Mbps</td><td>KSh 1,999</td></tr>
+          <tr><td>30 Mbps</td><td>KSh 2,999</td></tr>
+          <tr><td>50 Mbps</td><td>KSh 4,500</td></tr>
+          <tr><td>100 Mbps</td><td>KSh 7,500</td></tr>
+        </table>
+      </section>
+
+      <section id="billing">
+        <h2>Subscribe &amp; pay</h2>
+        <form id="subscribe">
+          <label for="payname">Full name</label>
+          <input type="text" id="payname" required>
+          <label for="payphone">Phone number</label>
+          <input type="tel" id="payphone" required>
+          <label for="paypackage">Package</label>
+          <select id="paypackage"></select>
+          <label for="method">Payment method</label>
+          <select id="method">
+            <option>M-Pesa</option>
+            <option>Airtel Money</option>
+            <option>Card</option>
+            <option>Bank (PesaLink)</option>
+            <option>Cash at office</option>
+          </select>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p id="paymessage" role="status"></p>
+        <a id="paylink" target="_blank" rel="noopener" hidden>Continue to payment</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 Azani Network</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
